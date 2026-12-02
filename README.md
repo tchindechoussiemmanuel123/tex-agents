@@ -37,30 +37,25 @@ See `company/org-chart.png` for the structure.
    - Check: `claude --version`
 5. **Claude Code VS Code extension:** in VS Code press `Ctrl+Shift+X` (Mac: `Cmd+Shift+X`), search **Claude Code**, click **Install**. Open it with the spark icon (top right) or the **✻ Claude Code** item in the status bar, then **Sign in** with your Pro account.
 
-## Step 2: Put the company in a private GitHub repo
+## Step 2: Get the company onto your laptop
 
-Unzip this kit, open a terminal inside the `tex-agents` folder and run:
-
-```bash
-git init -b main
-git add -A
-git commit -m "Tex agent company v1"
-```
-
-On github.com create a **new private repository** named `tex-agents` (no README), then:
+**Already done:** the kit is in your private repo `tchindechoussiemmanuel123/tex-agents`. On your laptop, open a terminal in the folder where you keep projects and run:
 
 ```bash
-git remote add origin https://github.com/<your-username>/tex-agents.git
-git push -u origin main
+git clone https://github.com/tchindechoussiemmanuel123/tex-agents.git
 ```
 
 ## Step 3: Protect `main` (your approval gate)
 
-On GitHub: **Settings → Rules → Rulesets** (or **Branches → Add rule** on older screens). Protect `main` with:
+**First, get GitHub Pro free as a student.** On GitHub's free plan, protected branches only work on *public* repos. Your repo is private, so you need GitHub Pro, which the **GitHub Student Developer Pack** gives free to verified students. Apply at https://education.github.com/pack with proof that you are a University of Buea student (student ID card or registration document). Approval can take a few days.
+
+When Pro is active, go to **Settings → Rules → Rulesets** (or **Branches → Add rule** on older screens) and protect `main` with:
 - **Require a pull request before merging**
 - **Block force pushes**
 
 Now no agent can change the company record. Only you can, by merging a pull request.
+
+**Until `main` is protected:** you can do Steps 1 and 4–6. Wait to create the cloud scheduled tasks (Step 7) until protection is on. The guard hook already blocks agents from pushing to `main` or force-pushing, but GitHub's own lock is the stronger one.
 
 ## Step 4: Open the company in VS Code
 
