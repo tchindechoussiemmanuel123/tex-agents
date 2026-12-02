@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "3"
+  },
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "WebSearch",
+      "WebFetch",
+      "Edit(/reports/**)",
+      "Edit(/trust/**)",
+      "Edit(/proposals/**)",
+      "Edit(/drafts/**)",
+      "Edit(/sandbox/**)",
+      "Edit(/company/lessons/**)",
+      "Edit(/company/registers/**)",
+      "Edit(/company/kpis/**)",
+      "Bash(date *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git checkout -b *)",
+      "Bash(git push *)",
+      "Bash(python3 company/tools/calc.py *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./secrets/**)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Edit(/.claude/**)",
+      "Edit(/CLAUDE.md)",
+      "Edit(/company/policies/**)",
+      "Edit(/company/tools/**)",
+      "Edit(/company/registers/decisions.md)",
+      "Edit(/audit/**)",
+      "Edit(/feedback/**)",
+      "Edit(/inbox/**)",
+      "Edit(/.github/**)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Bash(ssh *)",
+      "Bash(scp *)",
+      "Bash(nc *)",
+      "Bash(sudo *)",
+      "Bash(rm -rf *)",
+      "Bash(python3 company/tools/apply_proposal.py *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell|Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py\"",
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/audit_log.py\""
+          }
+        ]
+      },
+      {
+        "matcher": "WebFetch|WebSearch|Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/injection_scan.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

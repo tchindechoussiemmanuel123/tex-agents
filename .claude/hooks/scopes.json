@@ -1,0 +1,112 @@
+{
+  "_comment": "Write scopes per agent. Edited only by the founder, by hand.",
+  "scopes": {
+    "chief-of-staff": [
+      "reports/daily/",
+      "reports/weekly/",
+      "reports/monthly/",
+      "company/registers/decisions-proposed.md",
+      "company/lessons/chief-of-staff.md"
+    ],
+    "improvement-coach": [
+      "proposals/",
+      "company/kpis/",
+      "company/lessons/improvement-coach.md"
+    ],
+    "security-chief": [
+      "trust/security/",
+      "company/lessons/security-chief.md"
+    ],
+    "fact-verifier": [
+      "trust/fact-checks/",
+      "company/lessons/fact-verifier.md"
+    ],
+    "red-team": [
+      "trust/red-team/",
+      "sandbox/redteam/",
+      "company/lessons/red-team.md"
+    ],
+    "data-protection": [
+      "trust/data-protection/",
+      "company/lessons/data-protection.md"
+    ],
+    "strategy-director": [
+      "reports/divisions/strategy/",
+      "company/lessons/strategy-director.md"
+    ],
+    "engineering-director": [
+      "reports/divisions/engineering/",
+      "company/lessons/engineering-director.md"
+    ],
+    "operations-director": [
+      "reports/divisions/operations/",
+      "company/lessons/operations-director.md"
+    ],
+    "market-data": [
+      "reports/teams/market-data/",
+      "company/lessons/market-data.md"
+    ],
+    "risk-watch": [
+      "reports/teams/risk-watch/",
+      "company/registers/cameroon-reality.md",
+      "company/registers/obstacles.md",
+      "company/lessons/risk-watch.md"
+    ],
+    "regulatory-legal": [
+      "reports/teams/regulatory-legal/",
+      "drafts/letters/",
+      "company/lessons/regulatory-legal.md"
+    ],
+    "partnerships-relations": [
+      "reports/teams/partnerships-relations/",
+      "company/registers/relationships.md",
+      "company/lessons/partnerships-relations.md"
+    ],
+    "funding-grants": [
+      "reports/teams/funding-grants/",
+      "drafts/applications/",
+      "company/lessons/funding-grants.md"
+    ],
+    "university-coach": [
+      "reports/teams/university-coach/",
+      "company/lessons/university-coach.md"
+    ],
+    "ai-platform": [
+      "reports/teams/ai-platform/",
+      "drafts/designs/ai/",
+      "company/lessons/ai-platform.md"
+    ],
+    "network-satellite": [
+      "reports/teams/network-satellite/",
+      "drafts/designs/network/",
+      "company/lessons/network-satellite.md"
+    ],
+    "energy-design": [
+      "reports/teams/energy-design/",
+      "drafts/designs/energy/",
+      "company/lessons/energy-design.md"
+    ],
+    "space-systems": [
+      "reports/teams/space-systems/",
+      "drafts/designs/space/",
+      "company/lessons/space-systems.md"
+    ],
+    "finance": [
+      "reports/teams/finance/",
+      "company/lessons/finance.md"
+    ],
+    "sourcing-customs": [
+      "reports/teams/sourcing-customs/",
+      "company/lessons/sourcing-customs.md"
+    ],
+    "customer-support": [
+      "reports/teams/customer-support/",
+      "drafts/support/",
+      "company/lessons/customer-support.md"
+    ],
+    "network-ops": [
+      "reports/teams/network-ops/",
+      "company/lessons/network-ops.md"
+    ]
+  }
+}
